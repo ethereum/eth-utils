@@ -26,10 +26,13 @@ from .toolz import (
 
 
 def humanize_seconds(seconds: float | int) -> str:
-    if int(seconds) == 0:
+    seconds = int(seconds)
+    if seconds == 0:
         return "0s"
+    if seconds < 0:
+        return "-" + humanize_seconds(-seconds)
 
-    unit_values = _consume_leading_zero_units(_humanize_seconds(int(seconds)))
+    unit_values = _consume_leading_zero_units(_humanize_seconds(seconds))
 
     return "".join((f"{amount}{unit}" for amount, unit in take(3, unit_values)))
 
