@@ -16,6 +16,9 @@ WEEK = 7 * DAY
 @pytest.mark.parametrize(
     "seconds,expected",
     (
+        (-61.9, "-1m1s"),
+        (-1, "-1s"),
+        (-0.9, "0s"),
         (0, "0s"),
         (1, "1s"),
         (59, "59s"),
