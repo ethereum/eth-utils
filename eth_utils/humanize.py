@@ -129,7 +129,10 @@ def is_ipfs_uri(value: Any) -> bool:
     if not isinstance(value, str):
         return False
 
-    parsed = parse.urlparse(value)
+    try:
+        parsed = parse.urlparse(value)
+    except ValueError:
+        return False
     if parsed.scheme != "ipfs" or not parsed.netloc:
         return False
 
