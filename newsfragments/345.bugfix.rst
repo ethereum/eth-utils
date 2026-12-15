@@ -1,0 +1,1 @@
+Return ``False`` from ``is_ipfs_uri`` when the URI parser rejects a malformed authority.
