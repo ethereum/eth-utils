@@ -1215,6 +1215,29 @@ def test_collapse_if_tuple_raises_for_invalid_component(
         ),
         (
             ABI_FUNCTION_THREE_NAMED_ARGS_DUPLICATE,
+            (1, 2),
+            {"a": 3},
+            (1, 2, 3),
+        ),
+        (
+            ABIFunction(
+                {
+                    "type": "function",
+                    "name": "mixedInputs",
+                    "inputs": [
+                        {"type": "uint256"},
+                        {"type": "uint256", "name": ""},
+                        {"type": "uint256", "name": "b"},
+                        {"type": "uint256", "name": "c"},
+                    ],
+                }
+            ),
+            (1, 2),
+            {"c": 4, "b": 3},
+            (1, 2, 3, 4),
+        ),
+        (
+            ABI_FUNCTION_THREE_NAMED_ARGS_DUPLICATE,
             (1, 2, 3),
             {},
             (1, 2, 3),
