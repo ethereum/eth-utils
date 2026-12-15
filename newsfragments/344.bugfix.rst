@@ -1,0 +1,1 @@
+Fix ``humanize_seconds`` so negative durations display a single minus sign followed by the duration's magnitude.
