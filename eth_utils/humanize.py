@@ -95,11 +95,11 @@ def humanize_bytes(value: bytes) -> str:
 def humanize_hexstr(value: str) -> str:
     tail = value[-1 * DISPLAY_HASH_CHARS :]
 
-    if value[:2] == "0x":
+    if value[:2] in ("0x", "0X"):
         if len(value[2:]) <= DISPLAY_HASH_CHARS * 2:
             return value
         head = value[2 : DISPLAY_HASH_CHARS + 2]
-        return f"0x{head}..{tail}"
+        return f"{value[:2]}{head}..{tail}"
     else:
         if len(value) <= DISPLAY_HASH_CHARS * 2:
             return value
