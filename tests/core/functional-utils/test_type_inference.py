@@ -31,6 +31,10 @@ def check_mypy_run(
     "fixture,message",
     (
         (
+            fixture_dir("composed_return_decorators.py"),
+            "Success: no issues found in 1 source file\n",
+        ),
+        (
             fixture_dir("to_tuple_decorator.py"),
             fixture_dir(
                 'to_tuple_decorator.py:12: note: Revealed type is "builtins.tuple[builtins.int, ...]"\nSuccess: no issues found in 1 source file\n'  # noqa: E501

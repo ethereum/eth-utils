@@ -1,0 +1,1 @@
+Preserve argument signatures and tuple element types for the ``sort_return``, ``flatten_return``, and ``reversed_return`` decorators.
