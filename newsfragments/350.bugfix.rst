@@ -1,0 +1,1 @@
+Make ``CamelModel.model_json_schema`` compatible with Pydantic 2.14 without changing the default camelCase aliases or the excluded-field schema generator.
