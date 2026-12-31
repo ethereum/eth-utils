@@ -1,9 +1,11 @@
 from pydantic import (
+    ConfigDict,
     Field,
 )
 
 from eth_utils.pydantic import (
     CamelModel,
+    OmitJsonSchema,
 )
 
 
@@ -12,6 +14,10 @@ class PydanticTestClass(CamelModel):
     field_six: str = "6"
     field_seven: str = Field(default="7", exclude=True)
     field_eight: int = Field(default=8, exclude=True)
+
+
+class ValidationByNameTestClass(PydanticTestClass):
+    model_config = ConfigDict(validate_by_alias=False, validate_by_name=True)
 
 
 class NestedPydanticTestClass(CamelModel):
@@ -76,3 +82,22 @@ def test_camel_model_json_schema():
     }
     # assert the reference to the nested model properties
     assert schema_nested["$defs"]["PydanticTestClass"]["properties"] == properties
+
+
+def test_camel_model_json_schema_alias_modes():
+    assert PydanticTestClass.model_json_schema() == PydanticTestClass.model_json_schema(
+        by_alias=True
+    )
+    assert set(PydanticTestClass.model_json_schema(by_alias=False)["properties"]) == {
+        "field_five",
+        "field_six",
+    }
+
+    # None delegates to the installed Pydantic version's default. Older
+    # versions accept only bool; newer versions use model configuration.
+    for model in (PydanticTestClass, ValidationByNameTestClass):
+        expected = super(CamelModel, model).model_json_schema(
+            schema_generator=OmitJsonSchema
+        )
+        assert model.model_json_schema(by_alias=None) == expected
+        assert set(model.model_json_schema()["properties"]) == {"fieldFive", "fieldSix"}
