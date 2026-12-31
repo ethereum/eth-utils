@@ -81,7 +81,7 @@ class CamelModel(BaseModel):
     @classmethod
     def model_json_schema(
         cls,
-        by_alias: bool = True,
+        by_alias: bool | None = True,
         ref_template: str = DEFAULT_REF_TEMPLATE,
         # default to ``OmitJsonSchema`` to prevent errors from excluded fields
         schema_generator: type[GenerateJsonSchema] = OmitJsonSchema,
@@ -90,10 +90,12 @@ class CamelModel(BaseModel):
     ) -> dict[str, Any]:
         """
         Omits excluded fields from the JSON schema, preventing errors that would
-        otherwise be raised by the default schema generator.
+        otherwise be raised by the default schema generator. Passing None for
+        by_alias delegates alias selection to the installed Pydantic version.
         """
+        if by_alias is not None:
+            kwargs["by_alias"] = by_alias
         return super().model_json_schema(
-            by_alias=by_alias,
             ref_template=ref_template,
             schema_generator=schema_generator,
             mode=mode,
